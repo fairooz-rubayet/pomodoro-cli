@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pomodoro — a terminal Pomodoro timer with persistent stats.
+"""pomodoro, a terminal Pomodoro timer with persistent stats.
 
 The engine is a pure state machine advanced by tick(seconds), so it is
 fully testable without sleeping; the CLI just calls tick(1) each second.
@@ -108,7 +108,7 @@ def main(argv=None):
 
     engine = PomodoroEngine(args.work * 60, args.break_minutes * 60, args.cycles)
     engine.start()
-    print(f"work {args.work}m / break {args.break_minutes}m x{args.cycles} — Ctrl+C to stop")
+    print(f"work {args.work}m / break {args.break_minutes}m x{args.cycles}, Ctrl+C to stop")
     try:
         while engine.phase != "done":
             for ev in engine.tick(1):
